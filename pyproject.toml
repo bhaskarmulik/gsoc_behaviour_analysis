@@ -1,10 +1,35 @@
 [project]
 name = "gsoc"
 version = "0.1.0"
-description = "Add your description here"
+description = "Backend for social risk ingestion, scoring, and retrieval"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "pip>=25.3",
+    "aiohttp>=3.12.14",
+    "celery>=5.5.3",
+    "fastapi>=0.116.1",
+    "nltk>=3.9.1",
+    "numpy>=2.4.0",
+    "pandas>=2.2.3",
+    "pgvector>=0.4.1",
+    "praw>=7.8.1",
+    "psycopg[binary]>=3.2.12",
+    "pyahocorasick>=2.1.0",
+    "python-dotenv>=1.0.1",
+    "redis>=6.4.0",
+    "sqlalchemy>=2.0.43",
     "spacy>=3.8.11",
+    "uvicorn>=0.35.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=8.4.2",
 ]
